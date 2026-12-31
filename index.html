@@ -1,35 +1,51 @@
 <!-- New Year 2027 overlay: paste before </body> -->
 <style>
 #ny27c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998;transition:opacity .4s}
-#ny27m{position:fixed;inset:0;display:flex;padding:16px;overflow:auto;background:rgba(15,23,42,.6);z-index:10000;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-family:'Noto Sans Tamil',Latha,system-ui,sans-serif}
+#ny27m{position:fixed;inset:0;display:flex;padding:16px;overflow:auto;background:rgba(5,24,58,.62);z-index:10000;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-family:'Noto Sans Tamil',Latha,system-ui,sans-serif}
 #ny27m.on{opacity:1;visibility:visible}
-#ny27m>div{position:relative;box-sizing:border-box;width:100%;max-width:440px;margin:auto;padding:36px 28px 30px;text-align:center;background:linear-gradient(160deg,#fff,#fffbeb);border:2px solid #f59e0b;border-radius:20px;box-shadow:0 24px 60px #0005,0 0 0 6px #fef3c7b3;transform:translateY(16px) scale(.92);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#ny27m>div{position:relative;box-sizing:border-box;width:100%;max-width:440px;margin:auto;padding:36px 28px 30px;text-align:center;background:linear-gradient(180deg,#fff 55%,#f3f6fc);border-top:5px solid #072a66;border-radius:20px;box-shadow:0 24px 60px #05183a59,0 0 0 1px #072a661f;transform:translateY(16px) scale(.92);transition:transform .5s cubic-bezier(.16,1,.3,1)}
 #ny27m.on>div{transform:none}
-#ny27m i{display:block;font:normal 56px/1 system-ui;margin-bottom:14px}
-#ny27m h2{margin:0 0 12px;padding:0;font-family:inherit;font-size:clamp(1.35rem,4vw,1.7rem);font-weight:800;line-height:1.4;color:#b91c1c}
+#ny27pic{margin-bottom:14px}
+#ny27pic svg{display:block;width:68px;height:68px;margin:auto}
+#ny27pic .dinimanilogo{display:none;width:auto;height:auto;max-width:min(60%,180px);max-height:13vh;margin:auto}
+#ny27pic.on{margin:22px 0 14px;padding-bottom:16px;border-bottom:1px solid #072a6624}
+#ny27pic.on .dinimanilogo{display:block}
+#ny27pic.on svg{display:none}
+#ny27m h2{margin:0 0 12px;padding:0;font-family:inherit;font-size:clamp(1.35rem,4vw,1.7rem);font-weight:800;line-height:1.4;color:#072a66}
 #ny27m p{margin:0 0 24px;font-size:.98rem;line-height:1.65;font-weight:500;color:#374151}
 #ny27m button{border:0;cursor:pointer;font-family:inherit}
-#ny27x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:#f3f4f6;color:#374151;font-size:20px}
-#ny27ok{padding:12px 32px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:1rem;font-weight:700;box-shadow:0 8px 20px #ea580c59}
-#ny27b{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;z-index:9999}
-#ny27b button{width:46px;height:46px;padding:0;border:1px solid #d1d5db;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px #0004;transition:transform .2s}
-#ny27b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#ny27b [data-a=pop] svg{width:26px;height:26px}
-#ny27b button:hover{transform:translateY(-2px) scale(1.05)}
-#ny27b [data-a=pop]{width:54px;height:54px;border:2px solid #fff;background:linear-gradient(135deg,#f59e0b,#ea580c)}
+#ny27x{position:absolute;z-index:1;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:#eef2f9;color:#072a66;font-size:20px}
+#ny27ok{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;border-radius:99px;background:#072a66;color:#fff;font-size:1rem;font-weight:700;box-shadow:0 8px 20px #072a6640}
+#ny27ok svg{width:20px;height:20px;fill:#fbbf24}
+#ny27b{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px;z-index:9999}
+#ny27b button{flex:none;box-sizing:border-box;width:52px;height:52px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0;border:1px solid #d1d5db;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px #0004;transition:transform .2s}
+#ny27b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ny27b [data-a=pop] svg{width:28px;height:28px}
+@media(hover:hover){#ny27b button:hover{transform:translateY(-2px) scale(1.05)}}
+#ny27b button:active{transform:scale(.94)}
+#ny27b button:focus-visible,#ny27m button:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#ny27b [data-a=pop]{order:1;width:60px;height:60px;border:2px solid #fff;background:linear-gradient(135deg,#f59e0b,#ea580c)}
 #ny27b [data-a=on],#ny27b.off button{display:none}
 #ny27b.off [data-a=on]{display:grid}
-#ny27t{position:fixed;left:50%;bottom:90px;transform:translate(-50%,12px);padding:10px 18px;white-space:nowrap;border:1px solid #f59e0b;border-radius:99px;background:#111827;color:#fef08a;font:.9rem 'Noto Sans Tamil',Latha,sans-serif;opacity:0;pointer-events:none;z-index:10001;transition:.25s}
-#ny27t.on{opacity:1;transform:translate(-50%,0)}
+#ny27t{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 120px);transform:translateY(12px);padding:10px 18px;border:1px solid #f59e0b;border-radius:99px;background:#111827;color:#fef08a;font:.9rem 'Noto Sans Tamil',Latha,sans-serif;opacity:0;pointer-events:none;z-index:10001;transition:.25s}
+#ny27t.on{opacity:1;transform:none}
+@media(max-width:360px){#ny27m{padding:12px}#ny27m>div{padding:28px 18px 24px}#ny27m h2{font-size:1.2rem}#ny27m p{font-size:.92rem}}
+@media(max-height:520px){#ny27m{padding:10px}#ny27m>div{max-width:560px;padding:20px 48px}#ny27pic{margin:0 0 8px}#ny27pic.on{margin:0 0 10px;padding-bottom:8px}#ny27pic svg{display:none}#ny27pic .dinimanilogo{max-height:10vh}#ny27m h2{margin-bottom:8px;font-size:1.2rem}#ny27m p{margin-bottom:14px;font-size:.9rem;line-height:1.55}#ny27ok{padding:10px 28px}}
+@media(min-width:1600px) and (min-height:900px){#ny27m>div,#ny27b,#ny27t{zoom:1.3}}
+@media(min-width:2400px) and (min-height:1300px){#ny27m>div,#ny27b,#ny27t{zoom:1.7}}
 </style>
 <canvas id="ny27c" aria-hidden="true"></canvas>
 <div id="ny27m" role="dialog" aria-modal="true" aria-labelledby="ny27h">
 <div>
 <button type="button" id="ny27x" aria-label="மூடு">×</button>
-<i aria-hidden="true">🎉</i>
+<div id="ny27pic">
+<!-- LOGO: path is relative to the page; %20 is the space in the file name -->
+<img class="dinimanilogo" src="./assets/dinamani%20logo.png" alt="தினமணி" onload="this.parentNode.className='on'" onerror="this.remove()">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M32 12l3.800 14.200L50 30l-14.200 3.800L32 48l-3.800-14.200L14 30l14.200-3.800z" fill="#ea580c"/><circle cx="48" cy="18" r="3" fill="#e11d48"/><circle cx="16" cy="46" r="2.500" fill="#0284c7"/><circle cx="47" cy="45" r="2.500" fill="#059669"/></svg>
+</div>
 <h2 id="ny27h">இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027</h2>
 <p>இந்தப் புதிய ஆண்டு உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் மகிழ்ச்சி, ஆரோக்கியம் மற்றும் வெற்றி நிறைந்ததாக அமைய மனமார்ந்த வாழ்த்துக்கள்!</p>
-<button type="button" id="ny27ok">தொடரவும் ✨</button>
+<button type="button" id="ny27ok">தொடரவும் <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2l.8 2.200L22 5l-2.200.8L19 8l-.8-2.200L16 5l2.200-.8zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z"/></svg></button>
 </div>
 </div>
 <div id="ny27b">
@@ -55,12 +71,11 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = a => a[Math.random() * a.length | 0];
 
-  let W, H, textW, dots = [], active = true, raf = 0, last = 0, timer = 0, shots = 0, clearTimer;
+  let W, H, textSize, scale, dot, dots = [], active = true, raf = 0, last = 0, timer = 0, shots = 0, clearTimer;
   let rockets = [], sparks = [], text = [], confetti = [], smoke = [], queue = [];
 
-  // Sample the "2027" shape once per screen width, not on every burst
-  function sampleText() {
-    const size = Math.max(72, Math.min(150, W * 0.2));
+  // Sample the "2027" shape only when its size changes, not on every burst
+  function sampleText(size) {
     const c = document.createElement("canvas");
     const w = c.width = size * 3 | 0, h = c.height = size * 1.2 | 0;
     const g = c.getContext("2d", { willReadFrequently: true });
@@ -69,14 +84,24 @@
     g.textBaseline = "middle";
     g.fillText("2027", w / 2, h / 2);
     const px = g.getImageData(0, 0, w, h).data;
-    const step = Math.max(4, Math.round(size / 22));
+    const step = Math.max(3, Math.round(size / 24));
+    dot = step * 0.48;
     dots = [];
     for (let y = 0; y < h; y += step)
       for (let x = 0; x < w; x += step)
         if (px[(y * w + x) * 4 + 3] > 128) dots.push([x - w / 2, y - h / 2]);
   }
 
+  // A page with no viewport tag is shrunk on phones, so enlarge the controls to match
+  function fitUI() {
+    const side = matchMedia("(orientation: portrait)").matches ? Math.min : Math.max;
+    const k = matchMedia("(pointer: coarse)").matches
+      ? document.documentElement.clientWidth / side(screen.width, screen.height) : 1;
+    for (const el of [bar, toast, modal.firstElementChild]) el.style.zoom = k > 1.1 ? k : "";
+  }
+
   function resize() {
+    fitUI();
     const d = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth;
     H = innerHeight;
@@ -84,7 +109,10 @@
     canvas.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.lineCap = "round";
-    if (W !== textW) { textW = W; sampleText(); }
+    scale = Math.max(0.65, Math.min(1.9, Math.min(W, H) / 650));
+    // Fit the digits to both the width and the height
+    const size = Math.round(Math.max(52, Math.min(W * 0.16, H * 0.18, W < 1024 ? 180 : 100)));
+    if (size !== textSize) { textSize = size; text = []; sampleText(size); }
   }
 
   function rocket() {
@@ -102,19 +130,17 @@
       vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
       life: 1, fade: willow ? rand(0.007, 0.012) : rand(0.011, 0.019),
       drag: willow ? 0.965 : 0.952, g: willow ? 0.085 : 0.065,
-      size: rand(2.2, 3.6), phase: rand(0, TAU)
+      size: rand(2.2, 3.6) * Math.max(0.85, scale), phase: rand(0, TAU)
     });
   }
 
   function explode({ x, y, c }) {
     const willow = Math.random() < 0.34;
     const n = W < 600 ? 50 : 76;
-    // Scale the burst to the screen so phones don't fill up
-    const s = Math.max(0.65, Math.min(1.15, Math.min(W, H) / 700));
     for (let i = 0; i < n; i++)
-      spark(x, y, TAU * i / n + rand(-0.07, 0.07), rand(2.5, willow ? 6.5 : 8) * s, c[i % 3], willow);
+      spark(x, y, TAU * i / n + rand(-0.07, 0.07), rand(2.5, willow ? 6.5 : 8) * scale, c[i % 3], willow);
     if (Math.random() < 0.55)
-      for (let i = 0; i < 24; i++) spark(x, y, TAU * i / 24, 3 * s, c[0]);
+      for (let i = 0; i < 24; i++) spark(x, y, TAU * i / 24, 3 * scale, c[0]);
     for (let i = 0; i < 12; i++)
       confetti.push({
         x: x + rand(-24, 24), y: y + rand(-14, 14),
@@ -126,7 +152,7 @@
 
   function yearBurst() {
     if (text.length) return;
-    const cx = W / 2, cy = H * rand(0.2, 0.3);
+    const cx = W / 2, cy = Math.max(H * rand(0.2, 0.3), textSize * 0.6 + 8);
     text = dots.map(([x, y]) => ({
       cx, cy, dx: x, dy: y, x: cx, y: cy, age: 0,
       vx: rand(-0.5, 0.5), vy: rand(-0.6, 0.2),
@@ -195,6 +221,7 @@
     if (active && !calm && (timer += dt) > 80) {
       timer = 0;
       if (rockets.length < 4 && sparks.length < 360) rocket();
+      if (W > 1400 && sparks.length < 300) rocket(); // fill wide screens
       if (++shots % 5 === 0) yearBurst();
     }
 
@@ -226,6 +253,25 @@
         p.size * (0.35 + 0.65 * p.life), Math.min(1, p.life * 1.8) * glint);
     });
 
+    step(confetti, f => {
+      f.vy = Math.min(f.vy + 0.05 * dt, 2.4);
+      f.vx *= Math.pow(0.985, dt);
+      f.a += f.spin * dt;
+      f.x += (f.vx + Math.sin(f.a) * 0.5) * dt;
+      f.y += f.vy * dt;
+      if (f.y > H * 0.7) f.life -= 0.012 * dt;
+      if (f.life <= 0 || f.y > H + 20) return false;
+      ctx.save();
+      ctx.globalAlpha = f.life;
+      ctx.fillStyle = f.c;
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.a);
+      ctx.scale(1, Math.cos(f.a * 3)); // tumbling flutter
+      const k = Math.max(0.85, scale);
+      ctx.fillRect(-4 * k, -2.5 * k, 8 * k, 5 * k);
+      ctx.restore();
+    });
+
     step(text, t => {
       t.age += dt;
       let alpha = 1;
@@ -242,30 +288,12 @@
         if (alpha <= 0) return false;
       }
       const s = Math.sin(t.phase += 0.2 * dt);
-      const r = W < 600 ? 2 : 2.8;
+      const r = dot;
       if (t.star) star(t.x, t.y, r * (2.4 + s), "#f59e0b", alpha);
       else {
         circle(t.x + 0.6, t.y + 0.6, r + 0.6, "#78350f", alpha * 0.3);
         circle(t.x, t.y, r, t.c, alpha * (0.85 + 0.15 * s));
       }
-    });
-
-    step(confetti, f => {
-      f.vy = Math.min(f.vy + 0.05 * dt, 2.4);
-      f.vx *= Math.pow(0.985, dt);
-      f.a += f.spin * dt;
-      f.x += (f.vx + Math.sin(f.a) * 0.5) * dt;
-      f.y += f.vy * dt;
-      if (f.y > H * 0.7) f.life -= 0.012 * dt;
-      if (f.life <= 0 || f.y > H + 20) return false;
-      ctx.save();
-      ctx.globalAlpha = f.life;
-      ctx.fillStyle = f.c;
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.a);
-      ctx.scale(1, Math.cos(f.a * 3)); // tumbling flutter
-      ctx.fillRect(-4, -2.5, 8, 5);
-      ctx.restore();
     });
   }
 
@@ -312,7 +340,7 @@
   }
 
   const close = () => modal.classList.remove("on");
-  modal.onclick = e => { if (e.target === modal || e.target.tagName === "BUTTON") close(); };
+  modal.onclick = e => { if (e.target === modal || e.target.closest("button")) close(); };
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   bar.onclick = e => {
     const b = e.target.closest("button");
