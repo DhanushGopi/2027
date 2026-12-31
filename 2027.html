@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>தினச் செய்தி | இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027</title>
+  <meta name="description" content="தமிழ்நாடு, இந்தியா, உலகம், விளையாட்டு, தொழில்நுட்பம் மற்றும் சினிமா செய்திகள் — இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027!" />
+
+  <!-- =====================================================================
+       NATIVE CSS3 STYLES (Zero External Dependencies / Zero CDNs)
+       Palette modeled after Google's dark New Year's Eve Easter egg UI
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-base: #1f1f1f;
+      --bg-deep: #202124;
+      --bg-card: #28292c;
+      --bg-card-hover: #303134;
+      --border-subtle: #3c4043;
+
+      --text-primary: #e8eaed;
+      --text-muted: #9aa0a6;
+
+      --accent-gold: #ffd54f;
+      --accent-gold-strong: #fbbc04;
+      --accent-gold-soft: rgba(251, 188, 4, 0.14);
+      --accent-blue: #8ab4f8;
+      --accent-red: #f28b82;
+      --accent-green: #81c995;
+      --accent-pink: #ff8bcb;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --font-tamil: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', 'Vijaya', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-tamil);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* -------------------------------------------------------------------
+       1. FULL-SCREEN FIREWORKS & CONFETTI CANVAS OVERLAY
+       ------------------------------------------------------------------- */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 950;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    #fireworks-canvas.hidden {
+      opacity: 0;
+    }
+
+    /* -------------------------------------------------------------------
+       2. DISMISSIBLE TOP FESTIVE BANNER
+       ------------------------------------------------------------------- */
+    .festive-banner {
+      position: relative;
+      z-index: 600;
+      background: linear-gradient(90deg, #2b2412 0%, #3d3011 50%, #2b2412 100%);
+      border-bottom: 1px solid rgba(251, 188, 4, 0.35);
+      box-shadow: 0 4px 20px rgba(251, 188, 4, 0.14);
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease, border-width 0.3s ease;
+      max-height: 80px;
+    }
+
+    .festive-banner.dismissed {
+      max-height: 0;
+      opacity: 0;
+      border-bottom-width: 0;
+      pointer-events: none;
+    }
+
+    .festive-banner.flash {
+      animation: bannerGlow 0.9s ease;
+    }
+
+    @keyframes bannerGlow {
+      0% { filter: brightness(1); box-shadow: 0 4px 20px rgba(251, 188, 4, 0.15); }
+      40% { filter: brightness(1.45); box-shadow: 0 6px 36px rgba(255, 213, 79, 0.55); }
+      100% { filter: brightness(1); box-shadow: 0 4px 20px rgba(251, 188, 4, 0.15); }
+    }
+
+    .festive-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 44px;
+      position: relative;
+      text-align: center;
+    }
+
+    .festive-text {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, #fff8e1 0%, #ffd54f 45%, #fbbc04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 18px rgba(251, 188, 4, 0.25);
+    }
+
+    .banner-close-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .banner-close-btn:hover {
+      background: rgba(251, 188, 4, 0.24);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    /* -------------------------------------------------------------------
+       3. STICKY HEADER & NAVIGATION
+       ------------------------------------------------------------------- */
+    .site-header {
+      background: rgba(31, 31, 31, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 10px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-gold-strong);
+      box-shadow: 0 0 10px var(--accent-gold);
+      display: inline-block;
+    }
+
+    .brand-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .festive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(251, 188, 4, 0.35);
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .festive-pill:hover {
+      background: rgba(251, 188, 4, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+
+    .nav-link.active {
+      color: #202124;
+      background: var(--accent-gold);
+    }
+
+    /* -------------------------------------------------------------------
+       4. LIVE BREAKING NEWS TICKER
+       ------------------------------------------------------------------- */
+    .ticker-bar {
+      background: #28292c;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .ticker-badge {
+      background: #d93025;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      animation: pulseLive 2s infinite;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 48, 37, 0); }
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      white-space: nowrap;
+      font-size: 0.87rem;
+      color: var(--text-primary);
+      animation: scrollTicker 32s linear infinite;
+    }
+
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item::before {
+      content: "✦ ";
+      color: var(--accent-gold);
+      margin-right: 4px;
+    }
+
+    /* -------------------------------------------------------------------
+       5. MAIN 2-COLUMN EDITORIAL GRID (LEAD + SIDEBAR)
+       ------------------------------------------------------------------- */
+    main {
+      padding: 26px 0 64px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .lead-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lead-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 188, 4, 0.45);
+    }
+
+    .lead-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #141720;
+      overflow: hidden;
+    }
+
+    .lead-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lead-content {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    .tag-gold { background: rgba(251, 188, 4, 0.16); color: var(--accent-gold); border: 1px solid rgba(251, 188, 4, 0.35); }
+    .tag-blue { background: rgba(138, 180, 248, 0.15); color: var(--accent-blue); border: 1px solid rgba(138, 180, 248, 0.3); }
+    .tag-green { background: rgba(129, 201, 149, 0.15); color: var(--accent-green); border: 1px solid rgba(129, 201, 149, 0.3); }
+    .tag-pink { background: rgba(255, 139, 203, 0.15); color: var(--accent-pink); border: 1px solid rgba(255, 139, 203, 0.3); }
+    .tag-red { background: rgba(242, 139, 130, 0.15); color: var(--accent-red); border: 1px solid rgba(242, 139, 130, 0.3); }
+
+    .lead-title {
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--text-primary);
+    }
+
+    .lead-summary {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .meta-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .read-link {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* Sidebar Panel */
+    .sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent-gold-strong);
+    }
+
+    .trending-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .trending-item {
+      padding: 14px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-sm);
+      transition: background 0.2s ease;
+    }
+
+    .trending-item:last-child {
+      border-bottom: none;
+    }
+
+    .trending-item:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .trending-item h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.48;
+      margin: 6px 0 6px;
+      color: var(--text-primary);
+    }
+
+    .trending-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* -------------------------------------------------------------------
+       6. SECONDARY 6-CARD NEWS GRID
+       ------------------------------------------------------------------- */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--accent-gold-strong), var(--accent-blue));
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(138, 180, 248, 0.35);
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .card-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .card-snippet {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-meta {
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* -------------------------------------------------------------------
+       7. FOOTER
+       ------------------------------------------------------------------- */
+    .site-footer {
+      background: var(--bg-base);
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .site-footer strong {
+      color: var(--accent-gold);
+    }
+
+    /* -------------------------------------------------------------------
+       8. DEFAULT NEW YEAR 2027 POPUP CARD (MODAL)
+       ------------------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 16, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 1;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(160deg, #2d2f36 0%, #1e1f24 100%);
+      border: 1px solid rgba(251, 188, 4, 0.42);
+      border-radius: 24px;
+      padding: 36px 28px 30px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 40px rgba(251, 188, 4, 0.14);
+      transform: scale(1) translateY(0);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.hidden .modal-card {
+      transform: scale(0.92) translateY(16px);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      transform: rotate(90deg);
+    }
+
+    .modal-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 213, 79, 0.25) 0%, rgba(251, 188, 4, 0.04) 70%);
+      border: 1px solid rgba(251, 188, 4, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(251, 188, 4, 0.25);
+    }
+
+    .modal-title {
+      font-size: clamp(1.38rem, 3.8vw, 1.72rem);
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff8e1 0%, #ffd54f 45%, #fbbc04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .modal-message {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      opacity: 0.92;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .modal-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 32px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ffe082 0%, #ffd54f 45%, #fbbc04 100%);
+      color: #202124;
+      font-size: 0.98rem;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(251, 188, 4, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(251, 188, 4, 0.55);
+    }
+
+    .modal-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* -------------------------------------------------------------------
+       9. FLOATING BOTTOM-RIGHT CONTROL CLUSTER (Google NYE Style)
+       ------------------------------------------------------------------- */
+    .nye-controls {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nye-controls.dismissed {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.9);
+    }
+
+    .ctrl-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(232, 234, 237, 0.96);
+      color: #202124;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.08);
+      background: #ffffff;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.94);
+    }
+
+    .ctrl-btn-pop {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fff59d 0%, #ffd54f 50%, #fbbc04 100%);
+      color: #202124;
+      box-shadow: 0 10px 28px rgba(251, 188, 4, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .ctrl-btn-pop:hover {
+      transform: scale(1.1);
+      box-shadow: 0 14px 36px rgba(251, 188, 4, 0.62), 0 0 0 3px #ffffff;
+    }
+
+    /* Subtle re-enable fireworks button */
+    .reopen-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid rgba(251, 188, 4, 0.45);
+      box-shadow: var(--shadow-float);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+    }
+
+    .reopen-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .reopen-fab:hover {
+      transform: scale(1.1);
+      background: var(--bg-card-hover);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 98px;
+      right: 24px;
+      z-index: 1100;
+      background: #303134;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -------------------------------------------------------------------
+       10. RESPONSIVE BREAKPOINTS
+       ------------------------------------------------------------------- */
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .nye-controls {
+        bottom: 18px;
+        right: 16px;
+        gap: 10px;
+      }
+      .ctrl-btn {
+        width: 44px;
+        height: 44px;
+      }
+      .ctrl-btn-pop {
+        width: 54px;
+        height: 54px;
+      }
+      .reopen-fab {
+        bottom: 18px;
+        right: 16px;
+      }
+      .toast {
+        bottom: 84px;
+        right: 16px;
+      }
+      .modal-card {
+        padding: 32px 20px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       FULL-SCREEN FIREWORKS & CONFETTI OVERLAY CANVAS
+       ===================================================================== -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       DEFAULT NEW YEAR 2027 POPUP CARD (MODAL)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="ny-modal" role="dialog" aria-modal="true" aria-labelledby="ny-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="மூடு">&times;</button>
+
+      <!-- Decorative Golden Firework / Sparkle SVG -->
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4V14M24 34V44M4 24H14M34 24H44" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M10 10L17 17M31 31L38 38M38 10L31 17M17 31L10 38" stroke="#fbbc04" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="5" fill="#fff8e1"/>
+          <circle cx="24" cy="24" r="2.5" fill="#fbbc04"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="ny-modal-title">இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027</h2>
+
+      <p class="modal-message">
+        இந்த 2027 புத்தாண்டு உங்கள் வாழ்வில் மகிழ்ச்சி, ஆரோக்கியம், அமைதி மற்றும் வளமான வெற்றிகளைக் கொண்டு வரட்டும். உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் <strong>தினச் செய்தி</strong>யின் மனமார்ந்த புத்தாண்டு நல்வாழ்த்துக்கள்!
+      </p>
+
+      <button type="button" class="modal-cta" id="modal-continue-btn">தொடரவும்</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DISMISSIBLE TOP FESTIVE BANNER
+       ===================================================================== -->
+  <div class="festive-banner" id="festive-banner" role="region" aria-label="புத்தாண்டு வாழ்த்துக்கள்">
+    <div class="container festive-banner-inner">
+      <span class="festive-text">✨ இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027 ✨</span>
+      <button type="button" class="banner-close-btn" id="banner-close-btn" aria-label="வாழ்த்துப் பதாகையை மூடு">&times;</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="#home" class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd54f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+              <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              <span>தினச் செய்தி</span>
+              <span class="brand-dot" aria-hidden="true"></span>
+            </div>
+            <span class="brand-date">வியாழன், 31 டிசம்பர் 2026</span>
+          </div>
+        </a>
+
+        <div class="header-right">
+          <button type="button" class="festive-pill" id="header-pill-btn" title="புத்தாண்டு பட்டாசு வெடிக்கவும்">
+            <span>✨ புத்தாண்டு 2027</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="முக்கிய பிரிவுகள்">
+        <a href="#home" class="nav-link active">முகப்பு</a>
+        <a href="#tamilnadu" class="nav-link">தமிழ்நாடு</a>
+        <a href="#india" class="nav-link">இந்தியா</a>
+        <a href="#world" class="nav-link">உலகம்</a>
+        <a href="#sports" class="nav-link">விளையாட்டு</a>
+        <a href="#tech" class="nav-link">தொழில்நுட்பம்</a>
+        <a href="#cinema" class="nav-link">சினிமா</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       LIVE BREAKING NEWS TICKER
+       ===================================================================== -->
+  <div class="ticker-bar" role="region" aria-label="முக்கியச் செய்தி">
+    <div class="container ticker-inner">
+      <div class="ticker-badge">முக்கியச் செய்தி</div>
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          <span class="ticker-item">புத்தாண்டு 2027-ஐ வரவேற்க சென்னை மெரினா கடற்கரையில் வண்ணமயமான கொண்டாட்டங்கள்!</span>
+          <span class="ticker-item">தமிழ்நாடு முழுவதும் முக்கிய நகரங்களில் மின்னொளி அலங்காரம் மற்றும் வாணவேடிக்கை!</span>
+          <span class="ticker-item">சென்னை மாநகரில் இன்று இரவு சிறப்பு மெட்ரோ மற்றும் பேருந்து சேவை நீட்டிப்பு!</span>
+          <span class="ticker-item">உலகிலேயே முதலில் பசிபிக் தீவான கிரிபாட்டியில் 2027 புத்தாண்டு பிறந்தது!</span>
+          <!-- Duplicated for seamless continuous scrolling -->
+          <span class="ticker-item">புத்தாண்டு 2027-ஐ வரவேற்க சென்னை மெரினா கடற்கரையில் வண்ணமயமான கொண்டாட்டங்கள்!</span>
+          <span class="ticker-item">தமிழ்நாடு முழுவதும் முக்கிய நகரங்களில் மின்னொளி அலங்காரம் மற்றும் வாணவேடிக்கை!</span>
+          <span class="ticker-item">சென்னை மாநகரில் இன்று இரவு சிறப்பு மெட்ரோ மற்றும் பேருந்து சேவை நீட்டிப்பு!</span>
+          <span class="ticker-item">உலகிலேயே முதலில் பசிபிக் தீவான கிரிபாட்டியில் 2027 புத்தாண்டு பிறந்தது!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main id="home" class="container">
+    <!-- 2-Column Editorial Hero: Lead Story + Sidebar -->
+    <section class="main-grid" aria-label="முதன்மைச் செய்திகள்">
+      <!-- Lead Story Card -->
+      <article class="lead-card">
+        <div class="lead-media">
+          <!-- Custom Inline SVG: Night Sky Fireworks over Stylized Chennai / Marina Skyline -->
+          <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0d111a"/>
+                <stop offset="60%" stop-color="#171f33"/>
+                <stop offset="100%" stop-color="#202124"/>
+              </linearGradient>
+              <radialGradient id="burstGold" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff59d" stop-opacity="0.95"/>
+                <stop offset="40%" stop-color="#fbbc04" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#fbbc04" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="burstBlue" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#8ab4f8" stop-opacity="0.9"/>
+                <stop offset="45%" stop-color="#4285f4" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#4285f4" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="burstPink" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff8bcb" stop-opacity="0.9"/>
+                <stop offset="45%" stop-color="#ea4335" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#ea4335" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="800" height="450" fill="url(#nightSky)"/>
+
+            <!-- Firework glows -->
+            <circle cx="210" cy="135" r="125" fill="url(#burstGold)"/>
+            <circle cx="590" cy="120" r="115" fill="url(#burstBlue)"/>
+            <circle cx="420" cy="175" r="85" fill="url(#burstPink)"/>
+
+            <!-- Firework Rays: Gold -->
+            <g stroke="#ffd54f" stroke-width="2.2" stroke-linecap="round" opacity="0.9" transform="translate(210,135)">
+              <line x1="0" y1="-16" x2="0" y2="-88"/><line x1="0" y1="16" x2="0" y2="88"/>
+              <line x1="-16" y1="0" x2="-88" y2="0"/><line x1="16" y1="0" x2="88" y2="0"/>
+              <line x1="-12" y1="-12" x2="-62" y2="-62"/><line x1="12" y1="-12" x2="62" y2="-62"/>
+              <line x1="-12" y1="12" x2="-62" y2="62"/><line x1="12" y1="12" x2="62" y2="62"/>
+              <line x1="7" y1="-18" x2="32" y2="-76"/><line x1="-7" y1="-18" x2="-32" y2="-76"/>
+              <line x1="18" y1="-7" x2="76" y2="-32"/><line x1="-18" y1="-7" x2="-76" y2="-32"/>
+            </g>
+
+            <!-- Firework Rays: Blue -->
+            <g stroke="#8ab4f8" stroke-width="2" stroke-linecap="round" opacity="0.88" transform="translate(590,120)">
+              <line x1="0" y1="-14" x2="0" y2="-74"/><line x1="0" y1="14" x2="0" y2="74"/>
+              <line x1="-14" y1="0" x2="-74" y2="0"/><line x1="14" y1="0" x2="74" y2="0"/>
+              <line x1="-10" y1="-10" x2="-52" y2="-52"/><line x1="10" y1="-10" x2="52" y2="-52"/>
+              <line x1="-10" y1="10" x2="-52" y2="52"/><line x1="10" y1="10" x2="52" y2="52"/>
+            </g>
+
+            <!-- Stars -->
+            <g fill="#e8eaed" opacity="0.75">
+              <circle cx="95" cy="60" r="1.5"/><circle cx="340" cy="48" r="1.8"/><circle cx="495" cy="52" r="1.3"/>
+              <circle cx="710" cy="65" r="1.7"/><circle cx="740" cy="195" r="1.4"/><circle cx="65" cy="215" r="1.3"/>
+            </g>
+
+            <!-- Greeting Text inside Artwork -->
+            <text x="400" y="255" text-anchor="middle" fill="#ffd54f" font-size="30" font-weight="800" font-family="Noto Sans Tamil, Latha, Nirmala UI, sans-serif">
+              இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027
+            </text>
+
+            <!-- Stylized Chennai / Marina Skyline & Lighthouse -->
+            <rect x="0" y="388" width="800" height="62" fill="#0d1b2a"/>
+            <path d="M0 392 Q120 380 240 392 T480 392 T720 392 L800 388 L800 450 L0 450 Z" fill="#162a42" opacity="0.8"/>
+
+            <!-- Buildings -->
+            <path d="M0,390 L0,350 L50,350 L50,322 L105,322 L105,358 L155,358 L155,305 L210,305 L210,342 L265,342 L265,326 L325,326 L325,360 L380,360 L380,335 L430,335 L430,358 L495,358 L495,315 L545,315 L545,345 L605,345 L605,332 L670,332 L670,355 L740,355 L740,336 L800,336 L800,390 Z" fill="#121417"/>
+
+            <!-- Marina Lighthouse -->
+            <rect x="615" y="246" width="24" height="144" fill="#1b1f26" stroke="#3c4043" stroke-width="1.5"/>
+            <rect x="615" y="275" width="24" height="22" fill="#d93025" opacity="0.75"/>
+            <rect x="615" y="319" width="24" height="22" fill="#d93025" opacity="0.75"/>
+            <polygon points="612,246 642,246 627,228" fill="#ffd54f"/>
+            <circle cx="627" cy="242" r="10" fill="#fff59d" opacity="0.9"/>
+            <!-- Lighthouse beam -->
+            <polygon points="627,242 460,210 460,262" fill="#ffd54f" opacity="0.09"/>
+          </svg>
+        </div>
+
+        <div class="lead-content">
+          <span class="tag tag-gold">புத்தாண்டு 2027 சிறப்புச் செய்தி</span>
+          <h2 class="lead-title">இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027: சென்னை மெரினா முதல் கன்னியாகுமரி வரை கோலாகலக் கொண்டாட்டம்!</h2>
+          <p class="lead-summary">
+            பழைய 2026-ஆம் ஆண்டிற்கு விடைகொடுத்து, புதிய நம்பிக்கைகளுடன் 2027 புத்தாண்டை வரவேற்க தமிழ்நாடு முழுவதும் மின்னொளி அலங்காரங்களும் வாணவேடிக்கைகளும் களைகட்டியுள்ளன. சென்னை மெரினா கலங்கரை விளக்கம் மற்றும் பெசன்ட் நகர் கடற்கரைப் பகுதிகளில் குடும்பத்துடன் மக்கள் உற்சாகமாகக் கூடியுள்ளனர்.
+          </p>
+          <div class="meta-row">
+            <span>சென்னை · 10 நிமிடங்களுக்கு முன்பு</span>
+            <a href="#tamilnadu" class="read-link">முழுச் செய்தி &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar: 4 Compact Trending Items -->
+      <aside class="sidebar" aria-label="முக்கியச் செய்திகள்">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">முக்கியச் செய்திகள்</h2>
+          <span style="font-size:0.75rem; color:var(--text-muted);">நேரலை</span>
+        </div>
+
+        <ul class="trending-list">
+          <li class="trending-item">
+            <a href="#tamilnadu">
+              <span class="tag tag-blue">தமிழ்நாடு</span>
+              <h3>புத்தாண்டு கொண்டாட்டம்: சென்னையில் நள்ளிரவு 1.30 மணி வரை சிறப்பு மெட்ரோ ரயில் சேவை.</h3>
+              <div class="trending-meta">18 நிமிடங்களுக்கு முன்பு</div>
+            </a>
+          </li>
+          <li class="trending-item">
+            <a href="#world">
+              <span class="tag tag-gold">உலகம்</span>
+              <h3>ஆஸ்திரேலியாவின் சிட்னி துறைமுகத்தில் வண்ணமயமான புத்தாண்டு வாணவேடிக்கை ஒத்திகை நிறைவு.</h3>
+              <div class="trending-meta">32 நிமிடங்களுக்கு முன்பு</div>
+            </a>
+          </li>
+          <li class="trending-item">
+            <a href="#sports">
+              <span class="tag tag-green">விளையாட்டு</span>
+              <h3>கிரிக்கெட்: 2026-இல் அதிக ரன்கள் குவித்த இந்திய வீரர்கள் பட்டியல் வெளியீடு.</h3>
+              <div class="trending-meta">1 மணி நேரம் முன்பு</div>
+            </a>
+          </li>
+          <li class="trending-item">
+            <a href="#tech">
+              <span class="tag tag-pink">தொழில்நுட்பம்</span>
+              <h3>தமிழ் மொழிக்கு எனப் பிரத்யேக செயற்கை நுண்ணறிவு கருவிகள்: 2027-இல் புதிய வளர்ச்சி.</h3>
+              <div class="trending-meta">2 மணி நேரம் முன்பு</div>
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Secondary 6-Card Responsive News Grid -->
+    <section id="tamilnadu">
+      <h2 class="section-heading">அண்மைச் செய்திகள்</h2>
+
+      <div class="news-grid">
+        <!-- 1. Tamil Nadu -->
+        <article class="news-card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#172554,#202124);">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="245" cy="50" r="24" fill="#ffd54f" opacity="0.22"/>
+              <circle cx="245" cy="50" r="10" fill="#ffd54f" opacity="0.85"/>
+              <path d="M0 128 Q80 110 160 128 T320 128 L320 180 L0 180 Z" fill="#8ab4f8" opacity="0.28"/>
+              <path d="M0 148 Q90 132 180 148 T320 146 L320 180 L0 180 Z" fill="#4285f4" opacity="0.35"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag tag-blue">தமிழ்நாடு</span>
+            <h3 class="card-title">மெரினா மற்றும் எலியட்ஸ் கடற்கரையில் பலத்த பாதுகாப்பு ஏற்பாடுகள்!</h3>
+            <p class="card-snippet">புத்தாண்டு கொண்டாட்டத்தை அமைதியாக நடத்த 15,000 காவலர்கள் மற்றும் சிசிடிவி கண்காணிப்பு பணியில் ஈடுபடுத்தப்பட்டுள்ளனர்.</p>
+            <div class="card-meta"><span>சென்னை</span><span>25 நிமிடம் முன்பு</span></div>
+          </div>
+        </article>
+
+        <!-- 2. Technology -->
+        <article class="news-card" id="tech">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#1e293b,#202124);">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="160" cy="90" r="46" fill="none" stroke="#8ab4f8" stroke-width="1.5" opacity="0.45"/>
+              <rect x="134" y="64" width="52" height="52" rx="12" fill="#303134" stroke="#8ab4f8" stroke-width="2"/>
+              <text x="160" y="96" text-anchor="middle" fill="#e8eaed" font-size="16" font-weight="800" font-family="system-ui">AI</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag tag-pink">தொழில்நுட்பம்</span>
+            <h3 class="card-title">2027-இல் செயற்கை நுண்ணறிவுத் துறையில் வரவிருக்கும் 5 முக்கிய மாற்றங்கள்.</h3>
+            <p class="card-snippet">தமிழ் குரல்வழித் தேடல், உடனடி மொழிபெயர்ப்பு மற்றும் கல்வி சார்ந்த AI பயன்பாடுகள் புதிய உச்சத்தைத் தொட்டுள்ளன.</p>
+            <div class="card-meta"><span>தொழில்நுட்பம்</span><span>1 மணி நேரம் முன்பு</span></div>
+          </div>
+        </article>
+
+        <!-- 3. Sports -->
+        <article class="news-card" id="sports">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#064e3b,#202124);">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="160" cy="90" r="52" fill="none" stroke="#81c995" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+              <line x1="138" y1="112" x2="182" y2="68" stroke="#ffd54f" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="194" cy="56" r="8" fill="#f28b82"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag tag-green">விளையாட்டு</span>
+            <h3 class="card-title">2026-ஆம் ஆண்டின் சிறந்த விளையாட்டுத் தருணங்கள்: தமிழக வீரர்கள் சாதனை!</h3>
+            <p class="card-snippet">கிரிக்கெட், செஸ் மற்றும் தடகளப் போட்டிகளில் நமது வீரர்கள் சர்வதேச அளவில் பதக்கங்களைக் குவித்துப் பெருமை சேர்த்தனர்.</p>
+            <div class="card-meta"><span>விளையாட்டு</span><span>2 மணி நேரம் முன்பு</span></div>
+          </div>
+        </article>
+
+        <!-- 4. Cinema -->
+        <article class="news-card" id="cinema">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#4c1d95,#202124);">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="96" y="48" width="128" height="84" rx="12" fill="none" stroke="#ff8bcb" stroke-width="2.5" opacity="0.8"/>
+              <polygon points="146,72 186,90 146,108" fill="#ffd54f"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag tag-red">சினிமா</span>
+            <h3 class="card-title">புத்தாண்டு விருந்தாக வெளியான புதிய திரைப்பட டீசர்கள்: ரசிகர்கள் உற்சாகம்!</h3>
+            <p class="card-snippet">பொங்கல் மற்றும் 2027-இல் வெளியாகவுள்ள பிரம்மாண்டத் திரைப்படங்களின் முன்னோட்டக் காட்சிகள் டிரெண்டிங்கில் உள்ளன.</p>
+            <div class="card-meta"><span>கோலிவுட்</span><span>2 மணி நேரம் முன்பு</span></div>
+          </div>
+        </article>
+
+        <!-- 5. Business -->
+        <article class="news-card" id="india">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#3f2e0f,#202124);">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="60,125 120,95 165,108 215,68 265,52" fill="none" stroke="#ffd54f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="265" cy="52" r="6" fill="#81c995"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag tag-gold">வணிகம்</span>
+            <h3 class="card-title">இந்தியப் பங்குச்சந்தை 2026-ஆம் ஆண்டை நேர்மறையான வளர்ச்சியுடன் நிறைவு செய்தது.</h3>
+            <p class="card-snippet">தகவல் தொழில்நுட்பம் மற்றும் ஆட்டோமொபைல் துறை பங்குகளின் உயர்வு முதலீட்டாளர்களுக்கு நம்பிக்கை அளித்துள்ளது.</p>
+            <div class="card-meta"><span>இந்தியா</span><span>3 மணி நேரம் முன்பு</span></div>
+          </div>
+        </article>
+
+        <!-- 6. Culture -->
+        <article class="news-card" id="world">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#3b0764,#202124);">
+            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="160" cy="90" r="42" fill="none" stroke="#ffd54f" stroke-width="2" opacity="0.7"/>
+              <ellipse cx="160" cy="90" rx="20" ry="42" fill="none" stroke="#ffd54f" stroke-width="1.5" opacity="0.5"/>
+              <line x1="118" y1="90" x2="202" y2="90" stroke="#ffd54f" stroke-width="1.5" opacity="0.5"/>
+              <circle cx="192" cy="64" r="5" fill="#8ab4f8"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="tag tag-gold">கலாச்சாரம்</span>
+            <h3 class="card-title">தமிழ்நாட்டுக் கோயில்களில் புத்தாண்டு சிறப்பு வழிபாடுகள் மற்றும் கலாச்சார நிகழ்ச்சிகள்.</h3>
+            <p class="card-snippet">பாரம்பரிய இசை மற்றும் நடன நிகழ்ச்சிகளுடன் 2027 புத்தாண்டை மக்கள் பக்திப் பரவசத்துடன் வரவேற்கின்றனர்.</p>
+            <div class="card-meta"><span>கலாச்சாரம்</span><span>4 மணி நேரம் முன்பு</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>தினச் செய்தி</strong> &bull; இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FLOATING BOTTOM-RIGHT CONTROL CLUSTER (Google NYE Style)
+       ===================================================================== -->
+  <div class="nye-controls" id="nye-controls" role="toolbar" aria-label="புத்தாண்டு கொண்டாட்டக் கட்டுப்பாடுகள்">
+    <!-- 1) Close / Pause Button (×) -->
+    <button type="button" class="ctrl-btn" id="btn-close" title="கொண்டாட்டத்தை நிறுத்து" aria-label="கொண்டாட்டத்தை நிறுத்து">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <!-- 2) Prominent Golden Pop Fireworks Button -->
+    <button type="button" class="ctrl-btn ctrl-btn-pop" id="btn-pop" title="பட்டாசு வெடிக்கவும்!" aria-label="பட்டாசு வெடிக்கவும்">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <!-- 3) Share Button -->
+    <button type="button" class="ctrl-btn" id="btn-share" title="பகிர்" aria-label="பகிர்">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Subtle Floating Re-Enable Button -->
+  <button type="button" class="reopen-fab" id="btn-reopen" title="கொண்டாட்டத்தை மீண்டும் தொடங்கு" aria-label="கொண்டாட்டத்தை மீண்டும் தொடங்கு">🎆</button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT (Canvas Fireworks, Modal & Controls)
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* DOM Elements */
+      const canvas = document.getElementById("fireworks-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const nyModal = document.getElementById("ny-modal");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+      const modalContinueBtn = document.getElementById("modal-continue-btn");
+
+      const festiveBanner = document.getElementById("festive-banner");
+      const bannerCloseBtn = document.getElementById("banner-close-btn");
+
+      const controls = document.getElementById("nye-controls");
+      const btnClose = document.getElementById("btn-close");
+      const btnPop = document.getElementById("btn-pop");
+      const btnShare = document.getElementById("btn-share");
+      const btnReopen = document.getElementById("btn-reopen");
+      const headerPillBtn = document.getElementById("header-pill-btn");
+      const toastEl = document.getElementById("toast");
+
+      /* Canvas State */
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let isActive = true;
+      let rafId = null;
+      let autoLaunchTick = 0;
+
+      const rockets = [];
+      const sparks = [];
+      const confetti = [];
+
+      const PALETTES = [
+        ["#fff59d", "#ffd54f", "#fbbc04"],
+        ["#8ab4f8", "#4285f4", "#e8f0fe"],
+        ["#ff8bcb", "#f06292", "#fce4ec"],
+        ["#81c995", "#34a853", "#e6f4ea"],
+        ["#ffab91", "#ffd54f", "#ffffff"]
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      const rand = (min, max) => Math.random() * (max - min) + min;
+      const pickPalette = () => PALETTES[Math.floor(Math.random() * PALETTES.length)];
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function flashBanner() {
+        festiveBanner.classList.remove("dismissed");
+        festiveBanner.classList.remove("flash");
+        void festiveBanner.offsetWidth;
+        festiveBanner.classList.add("flash");
+      }
+
+      /* Particle Classes */
+      class Rocket {
+        constructor(x, targetY) {
+          this.x = x !== undefined ? x : rand(width * 0.12, width * 0.88);
+          this.y = height + 10;
+          this.targetY = targetY !== undefined ? targetY : rand(height * 0.12, height * 0.44);
+          this.vx = rand(-1.3, 1.3);
+          this.vy = -rand(10.8, 14.8);
+          this.palette = pickPalette();
+          this.trail = [];
+          this.exploded = false;
+        }
+
+        update() {
+          this.trail.push({ x: this.x, y: this.y });
+          if (this.trail.length > 9) this.trail.shift();
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vy += 0.14;
+          if (this.vy >= -0.8 || this.y <= this.targetY) {
+            this.exploded = true;
+            explode(this.x, this.y, this.palette);
+          }
+        }
+
+        draw() {
+          if (this.trail.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(this.trail[0].x, this.trail[0].y);
+            for (let i = 1; i < this.trail.length; i++) {
+              ctx.lineTo(this.trail[i].x, this.trail[i].y);
+            }
+            ctx.strokeStyle = this.palette[1];
+            ctx.lineWidth = 2.2;
+            ctx.lineCap = "round";
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+        }
+      }
+
+      class Spark {
+        constructor(x, y, angle, speed, color, willow) {
+          this.x = x;
+          this.y = y;
+          this.prevX = x;
+          this.prevY = y;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed;
+          this.color = color;
+          this.alpha = 1;
+          this.decay = willow ? rand(0.008, 0.015) : rand(0.012, 0.022);
+          this.drag = willow ? 0.968 : 0.955;
+          this.gravity = willow ? 0.11 : 0.075;
+          this.size = rand(1.6, 3.0);
+        }
+
+        update() {
+          this.prevX = this.x;
+          this.prevY = this.y;
+          this.vx *= this.drag;
+          this.vy *= this.drag;
+          this.vy += this.gravity;
+          this.x += this.vx;
+          this.y += this.vy;
+          this.alpha -= this.decay;
+        }
+
+        draw() {
+          if (this.alpha <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = this.size;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(this.prevX, this.prevY);
+          ctx.lineTo(this.x, this.y);
+          ctx.stroke();
+          if (Math.random() > 0.65) {
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      class Confetti {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.vx = rand(-2.2, 2.2);
+          this.vy = rand(-1.2, 2.6);
+          this.w = rand(4, 8);
+          this.h = rand(2.5, 5);
+          this.color = color;
+          this.angle = rand(0, Math.PI * 2);
+          this.spin = rand(-0.14, 0.14);
+          this.alpha = 1;
+        }
+
+        update() {
+          this.vy += 0.04;
+          this.vx *= 0.99;
+          this.x += this.vx + Math.sin(this.angle) * 0.4;
+          this.y += this.vy;
+          this.angle += this.spin;
+          if (this.y > height * 0.72) this.alpha -= 0.015;
+        }
+
+        draw() {
+          if (this.alpha <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.angle);
+          ctx.fillStyle = this.color;
+          ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+          ctx.restore();
+        }
+      }
+
+      function explode(x, y, palette) {
+        const willow = Math.random() < 0.32;
+        const count = willow ? 62 : 76;
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + rand(-0.06, 0.06);
+          const speed = willow ? rand(2.4, 6.2) : rand(2.2, 7.8);
+          sparks.push(new Spark(x, y, angle, speed, palette[i % palette.length], willow));
+        }
+
+        if (Math.random() < 0.55) {
+          for (let j = 0; j < 24; j++) {
+            const angle = (Math.PI * 2 * j) / 24;
+            sparks.push(new Spark(x, y, angle, rand(1.8, 3.3), "#ffffff", false));
+          }
+        }
+
+        for (let k = 0; k < 10; k++) {
+          confetti.push(new Confetti(x + rand(-24, 24), y + rand(-14, 14), palette[k % palette.length]));
+        }
+      }
+
+      function launchSalvo(count) {
+        if (!isActive) openCelebration();
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            if (!isActive) return;
+            rockets.push(new Rocket(rand(width * 0.1, width * 0.9), rand(height * 0.12, height * 0.42)));
+          }, i * 160);
+        }
+      }
+
+      function animate() {
+        if (!isActive) {
+          rafId = null;
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        autoLaunchTick++;
+        if (autoLaunchTick > 95) {
+          autoLaunchTick = 0;
+          if (rockets.length < 4 && sparks.length < 360) {
+            rockets.push(new Rocket());
+          }
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          rockets[i].update();
+          rockets[i].draw();
+          if (rockets[i].exploded) rockets.splice(i, 1);
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          sparks[i].update();
+          sparks[i].draw();
+          if (sparks[i].alpha <= 0) sparks.splice(i, 1);
+        }
+
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          confetti[i].update();
+          confetti[i].draw();
+          if (confetti[i].alpha <= 0 || confetti[i].y > height + 20) confetti.splice(i, 1);
+        }
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      /* Controls */
+      function closeCelebration() {
+        isActive = false;
+        canvas.classList.add("hidden");
+        controls.classList.add("dismissed");
+        btnReopen.classList.add("visible");
+        setTimeout(() => {
+          rockets.length = 0;
+          sparks.length = 0;
+          confetti.length = 0;
+          ctx.clearRect(0, 0, width, height);
+        }, 350);
+      }
+
+      function openCelebration() {
+        isActive = true;
+        canvas.classList.remove("hidden");
+        controls.classList.remove("dismissed");
+        btnReopen.classList.remove("visible");
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }
+
+      /* Modal Close Handlers */
+      function closeModal() {
+        nyModal.classList.add("hidden");
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modalContinueBtn.addEventListener("click", closeModal);
+      nyModal.addEventListener("click", (e) => {
+        if (e.target === nyModal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !nyModal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+
+      /* Banner & Control Events */
+      bannerCloseBtn.addEventListener("click", () => {
+        festiveBanner.classList.add("dismissed");
+      });
+
+      btnClose.addEventListener("click", closeCelebration);
+
+      btnReopen.addEventListener("click", () => {
+        openCelebration();
+        launchSalvo(5);
+        flashBanner();
+      });
+
+      btnPop.addEventListener("click", () => {
+        launchSalvo(5);
+        flashBanner();
+      });
+
+      headerPillBtn.addEventListener("click", () => {
+        launchSalvo(5);
+        flashBanner();
+      });
+
+      btnShare.addEventListener("click", async () => {
+        const shareData = {
+          title: "தினச் செய்தி | இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027",
+          text: "இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027! தினச் செய்தியின் சிறப்புப் பதிப்பைப் பாருங்கள்.",
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            // Fall through to clipboard fallback
+          }
+        }
+
+        try {
+          const temp = document.createElement("input");
+          temp.value = window.location.href;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          showToast("இணைப்பு நகலெடுக்கப்பட்டது!");
+        } catch (err) {
+          showToast("இணைப்பு நகலெடுக்கப்பட்டது!");
+        }
+      });
+
+      /* Auto-Pop Immediately on DOMContentLoaded */
+      document.addEventListener("DOMContentLoaded", () => {
+        animate();
+        launchSalvo(5);
+      });
+    })();
+  </script>
+</body>
+</html>
