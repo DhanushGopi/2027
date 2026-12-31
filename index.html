@@ -1,808 +1,334 @@
-<!-- ============================================================
-     NEW YEAR 2027 OVERLAY, POPUP CARD & CONTROLS (LIGHT/NORMAL MODE SAFE)
-     Includes readable, glittery "2027" burst, visible cracker shells & subtle Web Audio SFX!
-     Paste this entire block right before </body> in any HTML site
-     ============================================================ -->
-
+<!-- New Year 2027 overlay: paste before </body> -->
 <style>
-  /* Full-screen Fireworks Canvas - visible on both light & dark sites */
-  #ny27-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9998;
-    transition: opacity 0.3s ease;
-  }
-
-  /* Centered New Year Popup Modal */
-  .ny27-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 10000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    font-family: 'Noto Sans Tamil', 'Latha', system-ui, -apple-system, sans-serif;
-  }
-  .ny27-modal-backdrop.ny27-open {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .ny27-card {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    background: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
-    border: 2px solid #f59e0b;
-    border-radius: 20px;
-    padding: 36px 28px 30px;
-    text-align: center;
-    color: #111827;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32), 0 0 0 6px rgba(254, 243, 199, 0.7);
-    transform: scale(0.92) translateY(12px);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .ny27-modal-backdrop.ny27-open .ny27-card {
-    transform: scale(1) translateY(0);
-  }
-
-  .ny27-close-x {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    color: #374151;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s, transform 0.2s, color 0.2s;
-  }
-  .ny27-close-x:hover {
-    background: #fef3c7;
-    color: #111827;
-    transform: rotate(90deg);
-  }
-
-  .ny27-icon {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 14px;
-  }
-
-  .ny27-title {
-    margin: 0 0 12px;
-    font-size: clamp(1.35rem, 4vw, 1.7rem);
-    font-weight: 800;
-    line-height: 1.4;
-    background: linear-gradient(90deg, #b45309, #dc2626, #d97706);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .ny27-message {
-    margin: 0 0 24px;
-    font-size: 0.98rem;
-    line-height: 1.65;
-    color: #374151;
-    font-weight: 500;
-  }
-
-  .ny27-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 32px;
-    border: none;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    color: #ffffff;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .ny27-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(234, 88, 12, 0.45);
-  }
-
-  /* Floating Bottom-Right Control Cluster (High contrast on light sites) */
-  .ny27-controls {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    z-index: 9999;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-
-  .ny27-ctrl-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid #d1d5db;
-    background: #111827;
-    color: #ffffff;
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-    transition: transform 0.2s, background 0.2s;
-  }
-  .ny27-ctrl-btn:hover {
-    transform: translateY(-2px) scale(1.05);
-    background: #1f2937;
-  }
-  .ny27-ctrl-btn.ny27-muted {
-    background: #374151;
-    opacity: 0.78;
-  }
-
-  .ny27-ctrl-pop {
-    width: 54px;
-    height: 54px;
-    font-size: 22px;
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    box-shadow: 0 10px 26px rgba(234, 88, 12, 0.42);
-  }
-  .ny27-ctrl-pop:hover {
-    background: linear-gradient(135deg, #d97706, #dc2626);
-  }
-
-  .ny27-hidden {
-    display: none !important;
-  }
-
-  /* Toast Notification */
-  .ny27-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 84px;
-    transform: translateX(-50%) translateY(16px);
-    background: #111827;
-    color: #fef08a;
-    border: 1px solid #f59e0b;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-family: 'Noto Sans Tamil', 'Latha', system-ui, sans-serif;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 10001;
-    transition: opacity 0.25s, transform 0.25s;
-  }
-  .ny27-toast.ny27-show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+#ny27c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998;transition:opacity .4s}
+#ny27m{position:fixed;inset:0;display:flex;padding:16px;overflow:auto;background:rgba(15,23,42,.6);z-index:10000;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-family:'Noto Sans Tamil',Latha,system-ui,sans-serif}
+#ny27m.on{opacity:1;visibility:visible}
+#ny27m>div{position:relative;box-sizing:border-box;width:100%;max-width:440px;margin:auto;padding:36px 28px 30px;text-align:center;background:linear-gradient(160deg,#fff,#fffbeb);border:2px solid #f59e0b;border-radius:20px;box-shadow:0 24px 60px #0005,0 0 0 6px #fef3c7b3;transform:translateY(16px) scale(.92);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#ny27m.on>div{transform:none}
+#ny27m i{display:block;font:normal 56px/1 system-ui;margin-bottom:14px}
+#ny27m h2{margin:0 0 12px;padding:0;font-family:inherit;font-size:clamp(1.35rem,4vw,1.7rem);font-weight:800;line-height:1.4;color:#b91c1c}
+#ny27m p{margin:0 0 24px;font-size:.98rem;line-height:1.65;font-weight:500;color:#374151}
+#ny27m button{border:0;cursor:pointer;font-family:inherit}
+#ny27x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:#f3f4f6;color:#374151;font-size:20px}
+#ny27ok{padding:12px 32px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:1rem;font-weight:700;box-shadow:0 8px 20px #ea580c59}
+#ny27b{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;z-index:9999}
+#ny27b button{width:46px;height:46px;padding:0;border:1px solid #d1d5db;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px #0004;transition:transform .2s}
+#ny27b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ny27b [data-a=pop] svg{width:26px;height:26px}
+#ny27b button:hover{transform:translateY(-2px) scale(1.05)}
+#ny27b [data-a=pop]{width:54px;height:54px;border:2px solid #fff;background:linear-gradient(135deg,#f59e0b,#ea580c)}
+#ny27b [data-a=on],#ny27b.off button{display:none}
+#ny27b.off [data-a=on]{display:grid}
+#ny27t{position:fixed;left:50%;bottom:90px;transform:translate(-50%,12px);padding:10px 18px;white-space:nowrap;border:1px solid #f59e0b;border-radius:99px;background:#111827;color:#fef08a;font:.9rem 'Noto Sans Tamil',Latha,sans-serif;opacity:0;pointer-events:none;z-index:10001;transition:.25s}
+#ny27t.on{opacity:1;transform:translate(-50%,0)}
 </style>
-
-<!-- Fireworks Canvas -->
-<canvas id="ny27-canvas"></canvas>
-
-<!-- Default New Year 2027 Tamil Popup Card -->
-<div id="ny27-modal" class="ny27-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ny27-modal-title">
-  <div class="ny27-card">
-    <button type="button" class="ny27-close-x" id="ny27-modal-close" aria-label="மூடு">×</button>
-
-    <!-- Inline SVG Sparkle Icon -->
-    <svg class="ny27-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-      <path d="M32 12L35.8 26.2L50 30L35.8 33.8L32 48L28.2 33.8L14 30L28.2 26.2L32 12Z" fill="#ea580c"/>
-      <circle cx="48" cy="18" r="3" fill="#e11d48"/>
-      <circle cx="16" cy="46" r="2.5" fill="#0284c7"/>
-      <circle cx="47" cy="45" r="2.5" fill="#059669"/>
-    </svg>
-
-    <h2 id="ny27-modal-title" class="ny27-title">இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027</h2>
-    <p class="ny27-message">
-      இந்தப் புதிய ஆண்டு உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் மகிழ்ச்சி, ஆரோக்கியம் மற்றும் வெற்றி நிறைந்ததாக அமைய மனமார்ந்த வாழ்த்துக்கள்!
-    </p>
-    <button type="button" class="ny27-btn-primary" id="ny27-modal-continue">
-      தொடரவும் ✨
-    </button>
-  </div>
+<canvas id="ny27c" aria-hidden="true"></canvas>
+<div id="ny27m" role="dialog" aria-modal="true" aria-labelledby="ny27h">
+<div>
+<button type="button" id="ny27x" aria-label="மூடு">×</button>
+<i aria-hidden="true">🎉</i>
+<h2 id="ny27h">இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027</h2>
+<p>இந்தப் புதிய ஆண்டு உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் மகிழ்ச்சி, ஆரோக்கியம் மற்றும் வெற்றி நிறைந்ததாக அமைய மனமார்ந்த வாழ்த்துக்கள்!</p>
+<button type="button" id="ny27ok">தொடரவும் ✨</button>
 </div>
-
-<!-- Floating Bottom-Right Control Cluster -->
-<div class="ny27-controls" aria-label="புத்தாண்டு கொண்டாட்டக் கட்டுப்பாடுகள்">
-  <button type="button" class="ny27-ctrl-btn" id="ny27-btn-close" title="கொண்டாட்டத்தை நிறுத்து" aria-label="நிறுத்து">×</button>
-  <button type="button" class="ny27-ctrl-btn" id="ny27-btn-sound" title="ஒலி இயக்கு / நிறுத்து" aria-label="ஒலி">🔊</button>
-  <button type="button" class="ny27-ctrl-btn ny27-ctrl-pop" id="ny27-btn-pop" title="பட்டாசு வெடிக்க" aria-label="பட்டாசு வெடிக்க">🎆</button>
-  <button type="button" class="ny27-ctrl-btn" id="ny27-btn-share" title="பகிர்" aria-label="பகிர்">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="18" cy="5" r="3"></circle>
-      <circle cx="6" cy="12" r="3"></circle>
-      <circle cx="18" cy="19" r="3"></circle>
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-    </svg>
-  </button>
-  <!-- Shown only after the user closes the overlay -->
-  <button type="button" class="ny27-ctrl-btn ny27-hidden" id="ny27-btn-reopen" title="மீண்டும் கொண்டாடு" aria-label="மீண்டும் கொண்டாடு">🎆</button>
 </div>
-
-<!-- Share Toast -->
-<div id="ny27-toast" class="ny27-toast">இணைப்பு நகலெடுக்கப்பட்டது!</div>
-
+<div id="ny27b">
+<button type="button" data-a="off" title="கொண்டாட்டத்தை நிறுத்து" aria-label="நிறுத்து"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="button" data-a="pop" title="பட்டாசு வெடிக்க" aria-label="பட்டாசு வெடிக்க"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V4M15 9l2.500-2M15 12l3 1M9 9L6.500 7M9 12l-3 1M12 14c0 3-1 6-3 8"/><path d="M12 1h.01M20 5h.01M21 14h.01M4 5h.01M3 14h.01M12 10.500h.01"/></svg></button>
+<button type="button" data-a="share" title="பகிர்" aria-label="பகிர்"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.500l-6.800 4"/></svg></button>
+<button type="button" data-a="on" title="மீண்டும் கொண்டாடு" aria-label="மீண்டும் கொண்டாடு"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V4M15 9l2.500-2M15 12l3 1M9 9L6.500 7M9 12l-3 1M12 14c0 3-1 6-3 8"/><path d="M12 1h.01M20 5h.01M21 14h.01M4 5h.01M3 14h.01M12 10.500h.01"/></svg></button>
+</div>
+<div id="ny27t" role="status"></div>
 <script>
-  (() => {
-    const canvas = document.getElementById('ny27-canvas');
-    const ctx = canvas.getContext('2d');
-    const modal = document.getElementById('ny27-modal');
-    const btnClose = document.getElementById('ny27-btn-close');
-    const btnSound = document.getElementById('ny27-btn-sound');
-    const btnPop = document.getElementById('ny27-btn-pop');
-    const btnShare = document.getElementById('ny27-btn-share');
-    const btnReopen = document.getElementById('ny27-btn-reopen');
-    const toast = document.getElementById('ny27-toast');
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $("ny27c"), ctx = canvas.getContext("2d");
+  const modal = $("ny27m"), bar = $("ny27b"), toast = $("ny27t");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TAU = Math.PI * 2;
+  const COLORS = [
+    ["#b45309", "#d97706", "#f59e0b"], ["#be123c", "#e11d48", "#fb7185"],
+    ["#0369a1", "#0284c7", "#38bdf8"], ["#047857", "#059669", "#34d399"],
+    ["#6d28d9", "#7c3aed", "#c084fc"], ["#c2410c", "#ea580c", "#fb923c"]
+  ];
+  const GOLD = ["#b45309", "#d97706", "#f59e0b", "#ea580c", "#e11d48"];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.random() * a.length | 0];
 
-    let width = 0, height = 0;
-    let rockets = [], particles = [], confetti = [], textBursts = [], smokePuffs = [];
-    let isActive = true;
-    let soundEnabled = true;
-    let autoTimer = null;
-    let rafId = null;
+  let W, H, textW, dots = [], active = true, raf = 0, last = 0, timer = 0, shots = 0, clearTimer;
+  let rockets = [], sparks = [], text = [], confetti = [], smoke = [], queue = [];
 
-    // ------------------------------------------------------------
-    // Subtle Zero-Dependency Web Audio API SFX Engine
-    // ------------------------------------------------------------
-    let audioCtx = null;
-    let noiseBuffer = null;
+  // Sample the "2027" shape once per screen width, not on every burst
+  function sampleText() {
+    const size = Math.max(72, Math.min(150, W * 0.2));
+    const c = document.createElement("canvas");
+    const w = c.width = size * 3 | 0, h = c.height = size * 1.2 | 0;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.font = `900 ${size}px system-ui,sans-serif`;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("2027", w / 2, h / 2);
+    const px = g.getImageData(0, 0, w, h).data;
+    const step = Math.max(4, Math.round(size / 22));
+    dots = [];
+    for (let y = 0; y < h; y += step)
+      for (let x = 0; x < w; x += step)
+        if (px[(y * w + x) * 4 + 3] > 128) dots.push([x - w / 2, y - h / 2]);
+  }
 
-    function ensureAudio() {
-      if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return null;
-        audioCtx = new AudioContext();
-        // Pre-generate 1.2s white noise buffer for realistic cracker crackle
-        const sampleRate = audioCtx.sampleRate;
-        noiseBuffer = audioCtx.createBuffer(1, sampleRate * 1.2, sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < data.length; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
+  function resize() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth;
+    H = innerHeight;
+    canvas.width = W * d;
+    canvas.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.lineCap = "round";
+    if (W !== textW) { textW = W; sampleText(); }
+  }
 
-    // Unlock audio on the user's first click/touch (browser autoplay policy)
-    const unlockAudio = () => {
-      ensureAudio();
-      window.removeEventListener('pointerdown', unlockAudio);
-      window.removeEventListener('keydown', unlockAudio);
-    };
-    window.addEventListener('pointerdown', unlockAudio, { once: true });
-    window.addEventListener('keydown', unlockAudio, { once: true });
+  function rocket() {
+    const y = H + 10, target = rand(H * 0.14, H * 0.44);
+    rockets.push({
+      x: rand(W * 0.12, W * 0.88), y,
+      vx: rand(-1, 1), vy: -Math.sqrt(0.28 * (y - target)),
+      c: pick(COLORS)
+    });
+  }
 
-    // Subtle soft whoosh when a cracker launches
-    function playLaunchWhoosh() {
-      const ac = ensureAudio();
-      if (!ac || ac.state !== 'running' || !noiseBuffer) return;
-      const now = ac.currentTime;
-      const src = ac.createBufferSource();
-      src.buffer = noiseBuffer;
-      const filter = ac.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(520, now);
-      filter.frequency.exponentialRampToValueAtTime(1600, now + 0.18);
-      filter.Q.value = 3.5;
+  function spark(x, y, angle, speed, c, willow) {
+    sparks.push({
+      x, y, c,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      life: 1, fade: willow ? rand(0.007, 0.012) : rand(0.011, 0.019),
+      drag: willow ? 0.965 : 0.952, g: willow ? 0.085 : 0.065,
+      size: rand(2.2, 3.6), phase: rand(0, TAU)
+    });
+  }
 
-      const gain = ac.createGain();
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.022, now + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-
-      src.connect(filter).connect(gain).connect(ac.destination);
-      src.start(now);
-      src.stop(now + 0.24);
-    }
-
-    // Subtle muffled pop + gentle sparkle crackle when a cracker bursts
-    function playCrackerBurst() {
-      const ac = ensureAudio();
-      if (!ac || ac.state !== 'running' || !noiseBuffer) return;
-      const now = ac.currentTime;
-
-      // Soft low thump
-      const osc = ac.createOscillator();
-      const oscGain = ac.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(150 + Math.random() * 40, now);
-      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-      oscGain.gain.setValueAtTime(0.055, now);
-      oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-      osc.connect(oscGain).connect(ac.destination);
-      osc.start(now);
-      osc.stop(now + 0.18);
-
-      // Gentle filtered crackle tail
-      const src = ac.createBufferSource();
-      src.buffer = noiseBuffer;
-      const filter = ac.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.setValueAtTime(1800, now);
-
-      const nGain = ac.createGain();
-      nGain.gain.setValueAtTime(0.032, now);
-      nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-
-      src.connect(filter).connect(nGain).connect(ac.destination);
-      src.start(now, Math.random() * 0.4, 0.3);
-    }
-
-    // Delicate bell shimmer for the glittery "2027" reveal
-    function playSparkleChime() {
-      const ac = ensureAudio();
-      if (!ac || ac.state !== 'running') return;
-      const now = ac.currentTime;
-      const notes = [880, 1174.66, 1567.98]; // A5, D6, G6
-      notes.forEach((freq, idx) => {
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
-        osc.type = 'triangle';
-        const start = now + idx * 0.065;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(0.022, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
-        osc.connect(gain).connect(ac.destination);
-        osc.start(start);
-        osc.stop(start + 0.68);
+  function explode({ x, y, c }) {
+    const willow = Math.random() < 0.34;
+    const n = W < 600 ? 50 : 76;
+    // Scale the burst to the screen so phones don't fill up
+    const s = Math.max(0.65, Math.min(1.15, Math.min(W, H) / 700));
+    for (let i = 0; i < n; i++)
+      spark(x, y, TAU * i / n + rand(-0.07, 0.07), rand(2.5, willow ? 6.5 : 8) * s, c[i % 3], willow);
+    if (Math.random() < 0.55)
+      for (let i = 0; i < 24; i++) spark(x, y, TAU * i / 24, 3 * s, c[0]);
+    for (let i = 0; i < 12; i++)
+      confetti.push({
+        x: x + rand(-24, 24), y: y + rand(-14, 14),
+        vx: rand(-2.6, 2.6), vy: rand(-2.5, 1.5),
+        a: rand(0, TAU), spin: rand(-0.12, 0.12), c: c[i % 3], life: 1
       });
+    smoke.push({ x, y, r: 14, life: 0.18 });
+  }
+
+  function yearBurst() {
+    if (text.length) return;
+    const cx = W / 2, cy = H * rand(0.2, 0.3);
+    text = dots.map(([x, y]) => ({
+      cx, cy, dx: x, dy: y, x: cx, y: cy, age: 0,
+      vx: rand(-0.5, 0.5), vy: rand(-0.6, 0.2),
+      end: rand(150, 185), phase: rand(0, TAU),
+      star: Math.random() > 0.85, c: pick(GOLD)
+    }));
+  }
+
+  // Delayed launches run on the animation clock, so they pause with the tab
+  function salvo(n = 5) {
+    if (!active) start();
+    for (let i = 0; i < n; i++) queue.push({ at: i * 11, run: rocket });
+    queue.push({ at: 26, run: yearBurst });
+  }
+
+  // Update every item and drop the finished ones without splice()
+  function step(list, fn) {
+    let n = 0;
+    for (const p of list) if (fn(p) !== false) list[n++] = p;
+    list.length = n;
+  }
+
+  function line(x1, y1, x2, y2, c, width, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = c;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function circle(x, y, r, c, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, TAU);
+    ctx.fill();
+  }
+
+  function star(x, y, r, c, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.quadraticCurveTo(x, y, x, y + r);
+    ctx.quadraticCurveTo(x, y, x - r, y);
+    ctx.quadraticCurveTo(x, y, x, y - r);
+    ctx.fill();
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    // dt = 1 at 60 fps, so speed is the same on 60, 90 and 120 Hz screens
+    const dt = last ? Math.min((now - last) / (1000 / 60), 3) : 1;
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+
+    step(queue, q => {
+      if ((q.at -= dt) > 0) return;
+      q.run();
+      return false;
+    });
+
+    if (active && !calm && (timer += dt) > 80) {
+      timer = 0;
+      if (rockets.length < 4 && sparks.length < 360) rocket();
+      if (++shots % 5 === 0) yearBurst();
     }
 
-    // Deep, high-contrast saturated colors so fireworks & crackers POP on white/light backgrounds
-    const COLORS = ['#e11d48', '#ea580c', '#d97706', '#0284c7', '#7c3aed', '#059669', '#db2777'];
-    const GLITTER_COLORS = ['#b45309', '#d97706', '#f59e0b', '#fbbf24', '#ea580c', '#e11d48', '#fffbeb'];
+    step(smoke, s => {
+      s.r += 0.8 * dt;
+      if ((s.life -= 0.005 * dt) <= 0) return false;
+      circle(s.x, s.y, s.r, "#9ca3af", s.life);
+    });
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
+    step(rockets, r => {
+      r.x += r.vx * dt;
+      r.y += r.vy * dt;
+      r.vy += 0.14 * dt;
+      if (r.vy >= -0.8) { explode(r); return false; }
+      line(r.x - r.vx * 7, r.y - r.vy * 7, r.x, r.y, r.c[2], 2, 0.45);
+      line(r.x - r.vx * 3, r.y - r.vy * 3, r.x, r.y, r.c[1], 4, 0.9);
+      circle(r.x, r.y, 3, r.c[0], 1);
+    });
 
-    function rand(min, max) {
-      return Math.random() * (max - min) + min;
-    }
+    step(sparks, p => {
+      const d = Math.pow(p.drag, dt);
+      p.vx *= d;
+      p.vy = p.vy * d + p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if ((p.life -= p.fade * dt) <= 0) return false;
+      const glint = p.life < 0.5 ? 0.7 + 0.3 * Math.sin(p.phase += 0.5 * dt) : 1;
+      line(p.x - p.vx * 2.2, p.y - p.vy * 2.2, p.x, p.y, p.c,
+        p.size * (0.35 + 0.65 * p.life), Math.min(1, p.life * 1.8) * glint);
+    });
 
-    function drawFourPointStar(x, y, radius, color, alpha) {
+    step(text, t => {
+      t.age += dt;
+      let alpha = 1;
+      if (t.age < t.end) {
+        // Fly out from the centre and settle into the digits
+        const e = 1 - Math.pow(1 - Math.min(t.age / 50, 1), 4);
+        t.x = t.cx + t.dx * e;
+        t.y = t.cy + t.dy * e;
+      } else {
+        t.vy += 0.025 * dt;
+        t.x += t.vx * dt;
+        t.y += t.vy * dt;
+        alpha = 1 - (t.age - t.end) / 60;
+        if (alpha <= 0) return false;
+      }
+      const s = Math.sin(t.phase += 0.2 * dt);
+      const r = W < 600 ? 2 : 2.8;
+      if (t.star) star(t.x, t.y, r * (2.4 + s), "#f59e0b", alpha);
+      else {
+        circle(t.x + 0.6, t.y + 0.6, r + 0.6, "#78350f", alpha * 0.3);
+        circle(t.x, t.y, r, t.c, alpha * (0.85 + 0.15 * s));
+      }
+    });
+
+    step(confetti, f => {
+      f.vy = Math.min(f.vy + 0.05 * dt, 2.4);
+      f.vx *= Math.pow(0.985, dt);
+      f.a += f.spin * dt;
+      f.x += (f.vx + Math.sin(f.a) * 0.5) * dt;
+      f.y += f.vy * dt;
+      if (f.y > H * 0.7) f.life -= 0.012 * dt;
+      if (f.life <= 0 || f.y > H + 20) return false;
       ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const r = i % 2 === 0 ? radius : radius * 0.28;
-        const a = (Math.PI * i) / 4;
-        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-      }
-      ctx.closePath();
-      ctx.fill();
+      ctx.globalAlpha = f.life;
+      ctx.fillStyle = f.c;
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.a);
+      ctx.scale(1, Math.cos(f.a * 3)); // tumbling flutter
+      ctx.fillRect(-4, -2.5, 8, 5);
       ctx.restore();
-    }
-
-    // Readable, glittery "2027" sparkler firework burst rendered from an offscreen canvas
-    function launchYearBurst(cx = rand(width * 0.28, width * 0.72), cy = rand(height * 0.16, height * 0.34)) {
-      playSparkleChime();
-      const off = document.createElement('canvas');
-      const octx = off.getContext('2d');
-      const fontSize = Math.max(58, Math.min(108, Math.floor(width * 0.1)));
-      off.width = Math.ceil(fontSize * 3.8);
-      off.height = Math.ceil(fontSize * 1.4);
-
-      octx.font = `900 ${fontSize}px system-ui, -apple-system, sans-serif`;
-      octx.textAlign = 'center';
-      octx.textBaseline = 'middle';
-      octx.fillStyle = '#000';
-      octx.fillText('2027', off.width / 2, off.height / 2);
-
-      const img = octx.getImageData(0, 0, off.width, off.height).data;
-      const step = width < 600 ? 4 : 5;
-
-      for (let y = 0; y < off.height; y += step) {
-        for (let x = 0; x < off.width; x += step) {
-          const alpha = img[(y * off.width + x) * 4 + 3];
-          if (alpha > 110) {
-            const isStar = Math.random() > 0.80;
-            const color = isStar
-              ? (Math.random() > 0.4 ? '#f59e0b' : '#ffffff')
-              : GLITTER_COLORS[Math.floor(Math.random() * GLITTER_COLORS.length)];
-
-            textBursts.push({
-              x: cx + (x - off.width / 2) + rand(-0.6, 0.6),
-              y: cy + (y - off.height / 2) + rand(-0.6, 0.6),
-              vx: rand(-0.08, 0.08),
-              vy: rand(-0.05, 0.14),
-              life: 1,
-              decay: rand(0.0042, 0.0072),
-              color,
-              size: isStar ? rand(4.5, 8.2) : rand(2.1, 3.3),
-              isStar,
-              twinkle: rand(0, Math.PI * 2),
-              twinkleSpeed: rand(0.22, 0.48)
-            });
-          }
-        }
-      }
-    }
-
-    // Launches a clearly visible cracker rocket shell with trail
-    function launchRocket(x = rand(width * 0.12, width * 0.88)) {
-      playLaunchWhoosh();
-      rockets.push({
-        x,
-        y: height + 10,
-        vx: rand(-1.5, 1.5),
-        vy: rand(-13.2, -9.8),
-        targetY: rand(height * 0.14, height * 0.45),
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        trail: []
-      });
-    }
-
-    function explode(x, y, color) {
-      playCrackerBurst();
-
-      // Subtle translucent smoke puff at burst point for realistic cracker visibility on light sites
-      for (let i = 0; i < 4; i++) {
-        smokePuffs.push({
-          x: x + rand(-10, 10),
-          y: y + rand(-10, 10),
-          r: rand(10, 20),
-          grow: rand(0.6, 1.1),
-          life: 0.28,
-          decay: rand(0.007, 0.012)
-        });
-      }
-
-      const count = 58;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + rand(-0.09, 0.09);
-        const speed = rand(2.0, 6.8);
-        particles.push({
-          x, y,
-          prevX: x,
-          prevY: y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          decay: rand(0.010, 0.020),
-          color: Math.random() > 0.22 ? color : COLORS[Math.floor(Math.random() * COLORS.length)],
-          size: rand(2.6, 4.4)
-        });
-      }
-      // Richer confetti burst for light/normal backgrounds
-      for (let i = 0; i < 16; i++) {
-        confetti.push({
-          x, y,
-          vx: rand(-3.8, 3.8),
-          vy: rand(-5.0, -1),
-          w: rand(6.5, 11),
-          h: rand(3.5, 6.5),
-          rot: rand(0, Math.PI * 2),
-          vrot: rand(-0.15, 0.15),
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          life: 1
-        });
-      }
-    }
-
-    function launchSalvo(count = 5) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(() => {
-          if (isActive) launchRocket();
-        }, i * 180);
-      }
-      // Trigger the readable glittery "2027" sparkler burst alongside the salvo
-      setTimeout(() => {
-        if (isActive) launchYearBurst();
-      }, 420);
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw subtle burst smoke puffs
-      for (let i = smokePuffs.length - 1; i >= 0; i--) {
-        const s = smokePuffs[i];
-        s.r += s.grow;
-        s.life -= s.decay;
-        if (s.life <= 0) {
-          smokePuffs.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = s.life;
-        ctx.fillStyle = '#9ca3af';
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Update & draw visible cracker rockets with glowing trail
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.trail.push({ x: r.x, y: r.y });
-        if (r.trail.length > 8) r.trail.shift();
-
-        r.x += r.vx;
-        r.y += r.vy;
-        r.vy += 0.12;
-
-        // Draw rocket tail streak
-        for (let j = 0; j < r.trail.length; j++) {
-          const pt = r.trail[j];
-          const ratio = (j + 1) / r.trail.length;
-          ctx.save();
-          ctx.globalAlpha = ratio * 0.55;
-          ctx.fillStyle = r.color;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, ratio * 3.8, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Draw crisp cracker head with dark outline so it's unmistakable on white pages
-        ctx.save();
-        ctx.fillStyle = r.color;
-        ctx.strokeStyle = 'rgba(17, 24, 39, 0.45)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 4.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-
-        if (r.vy >= 0 || r.y <= r.targetY) {
-          explode(r.x, r.y, r.color);
-          rockets.splice(i, 1);
-        }
-      }
-
-      // Update & draw high-visibility cracker sparks with motion streaks
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.prevX = p.x;
-        p.prevY = p.y;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.065;
-        p.vx *= 0.985;
-        p.life -= p.decay;
-
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, p.life * 1.15);
-        // Streak line makes bursts look like real popping crackers
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = p.size * 0.85;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(p.prevX, p.prevY);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-
-        // Crisp spark tip
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 0.58, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Update readable, glittery "2027" sparkler burst
-      for (let i = textBursts.length - 1; i >= 0; i--) {
-        const t = textBursts[i];
-        t.x += t.vx;
-        t.y += t.vy;
-        t.vy += 0.004;
-        t.life -= t.decay;
-        t.twinkle += t.twinkleSpeed;
-
-        if (t.life <= 0) {
-          textBursts.splice(i, 1);
-          continue;
-        }
-
-        const shimmer = 0.65 + Math.sin(t.twinkle) * 0.35;
-        const alpha = Math.min(0.95, Math.max(0, t.life * shimmer));
-
-        if (t.isStar) {
-          ctx.save();
-          ctx.shadowColor = 'rgba(180, 83, 9, 0.55)';
-          ctx.shadowBlur = 6;
-          drawFourPointStar(t.x, t.y, t.size * (0.75 + Math.sin(t.twinkle) * 0.35), t.color, alpha);
-          ctx.restore();
-        } else {
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = 'rgba(120, 53, 15, 0.28)';
-          ctx.beginPath();
-          ctx.arc(t.x + 0.6, t.y + 0.6, t.size + 0.7, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = t.color;
-          ctx.beginPath();
-          ctx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-
-      // Update confetti
-      for (let i = confetti.length - 1; i >= 0; i--) {
-        const c = confetti[i];
-        c.x += c.vx;
-        c.y += c.vy;
-        c.vy += 0.09;
-        c.rot += c.vrot;
-        c.life -= 0.007;
-
-        if (c.life <= 0 || c.y > height + 20) {
-          confetti.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, c.life * 1.4);
-        ctx.translate(c.x, c.y);
-        ctx.rotate(c.rot);
-        ctx.fillStyle = c.color;
-        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-        ctx.restore();
-      }
-
-      ctx.globalAlpha = 1;
-      if (isActive || rockets.length || particles.length || confetti.length || textBursts.length || smokePuffs.length) {
-        rafId = requestAnimationFrame(animate);
-      } else {
-        rafId = null;
-      }
-    }
-
-    let rocketTick = 0;
-    function startCelebration() {
-      isActive = true;
-      canvas.style.opacity = '1';
-      btnClose.classList.remove('ny27-hidden');
-      btnSound.classList.remove('ny27-hidden');
-      btnPop.classList.remove('ny27-hidden');
-      btnShare.classList.remove('ny27-hidden');
-      btnReopen.classList.add('ny27-hidden');
-
-      launchSalvo(5);
-      clearInterval(autoTimer);
-      autoTimer = setInterval(() => {
-        if (!isActive) return;
-        launchRocket();
-        rocketTick++;
-        // Pop the glittery "2027" sparkler burst every ~4th cycle
-        if (rocketTick % 4 === 0) launchYearBurst();
-      }, 2200);
-
-      if (!rafId) animate();
-    }
-
-    function stopCelebration() {
-      isActive = false;
-      clearInterval(autoTimer);
-      canvas.style.opacity = '0';
-      btnClose.classList.add('ny27-hidden');
-      btnSound.classList.add('ny27-hidden');
-      btnPop.classList.add('ny27-hidden');
-      btnShare.classList.add('ny27-hidden');
-      btnReopen.classList.remove('ny27-hidden');
-    }
-
-    function closeModal() {
-      modal.classList.remove('ny27-open');
-    }
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('ny27-show');
-      setTimeout(() => toast.classList.remove('ny27-show'), 2200);
-    }
-
-    // Event listeners
-    document.getElementById('ny27-modal-close').addEventListener('click', () => {
-      ensureAudio();
-      closeModal();
     });
-    document.getElementById('ny27-modal-continue').addEventListener('click', () => {
-      ensureAudio();
-      closeModal();
-    });
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+  }
 
-    btnSound.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      btnSound.textContent = soundEnabled ? '🔊' : '🔇';
-      btnSound.classList.toggle('ny27-muted', !soundEnabled);
-      if (soundEnabled) {
-        ensureAudio();
-        playSparkleChime();
-      }
-    });
+  function start() {
+    clearTimeout(clearTimer);
+    active = true;
+    canvas.style.opacity = 1;
+    bar.className = "";
+    if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }
 
-    btnClose.addEventListener('click', stopCelebration);
-    btnReopen.addEventListener('click', () => {
-      ensureAudio();
-      startCelebration();
-    });
-    btnPop.addEventListener('click', () => {
-      ensureAudio();
-      if (!isActive) startCelebration();
-      else launchSalvo(5);
-    });
+  function stop() {
+    active = false;
+    queue = [];
+    canvas.style.opacity = 0;
+    bar.className = "off";
+    clearTimer = setTimeout(() => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      rockets = []; sparks = []; text = []; confetti = []; smoke = [];
+      ctx.clearRect(0, 0, W, H);
+    }, 400);
+  }
 
-    btnShare.addEventListener('click', async () => {
-      const shareData = {
-        title: 'இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027',
-        text: 'இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027! ✨🎆',
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try { await navigator.share(shareData); } catch {}
-      } else if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          showToast('இணைப்பு நகலெடுக்கப்பட்டது!');
-        } catch {
-          showToast('இணைப்பு நகலெடுக்கப்பட்டது!');
-        }
-      } else {
-        showToast('இணைப்பு நகலெடுக்கப்பட்டது!');
-      }
-    });
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add("on");
+    setTimeout(() => toast.classList.remove("on"), 2200);
+  }
 
-    // Auto-open card & pop fireworks on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      modal.classList.add('ny27-open');
-      startCelebration();
-    });
-  })();
+  async function share() {
+    const title = "இனிய புத்தாண்டு நல்வாழ்த்துக்கள் 2027";
+    try {
+      if (navigator.share) return await navigator.share({ title, text: title + "! ✨🎆", url: location.href });
+    } catch (e) {
+      if (e.name === "AbortError") return; // user closed the share sheet
+    }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      say("இணைப்பு நகலெடுக்கப்பட்டது!");
+    } catch (e) {
+      say("இணைப்பை நகலெடுக்க முடியவில்லை");
+    }
+  }
+
+  const close = () => modal.classList.remove("on");
+  modal.onclick = e => { if (e.target === modal || e.target.tagName === "BUTTON") close(); };
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  bar.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const a = b.dataset.a;
+    if (a === "off") stop();
+    else if (a === "share") share();
+    else salvo();
+  };
+  addEventListener("resize", resize);
+
+  window.fireworksFX = { launchSalvo: salvo, launchYearBurst: yearBurst, start, stop };
+
+  resize();
+  start();
+  if (!calm) salvo();
+  requestAnimationFrame(() => modal.classList.add("on"));
+})();
 </script>
-<!-- ============================================================ -->
